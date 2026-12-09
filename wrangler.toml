@@ -11,7 +11,7 @@ DONATE_QR = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "engluvia"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "431add6b-a809-4911-a42d-96c229806946"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
