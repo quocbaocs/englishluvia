@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { latestPosts, typeLabel } from '../lib/data';
+import { MORE, PILLARS } from '../lib/pillars';
+import type { Env } from '../lib/env';
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=300');
+const env = Astro.locals.runtime.env as Env;
+const latest = await latestPosts(env, 6);
+
+---
+<Base title="Engluvia" description="Learn English with clear lessons, vocabulary lists and practice, from A1 to C2.">
+  <section class="hero">
+    <h1>Learn English, step by step</h1>
+    <p>Clear lessons, vocabulary by level and practice for every skill, from A1 to C2.</p>
+  </section>
+  {PILLARS.map((p) => (
+    <section>
+      <h2><a href={p.url}>{p.title}</a></h2>
+      <p class="hint">{p.intro}</p>
+      <div class="grid">
+        {[...p.items, ...(MORE[p.url] ?? [])].map((i) => <a class="card" href={i.url}><h3>{i.label}</h3><p>{i.note}</p></a>)}
+      </div>
+    </section>
+  ))}
+  {latest.length > 0 && (
+    <>
+      <h2>Latest lessons</h2>
+      <div class="grid">
+        {latest.map((p) => (
+          <a class="card" href={`/post/${p.slug}`}>
+            <h3>{p.title}</h3>
+            <p>{typeLabel(p.type)}{p.level && <> · <span class="badge">{p.level}</span></>}</p>
+            {p.summary && <p>{p.summary}</p>}
+          </a>
+        ))}
+      </div>
+    </>
+  )}
+</Base>

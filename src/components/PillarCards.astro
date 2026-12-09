@@ -1,0 +1,7 @@
+---
+import type { PillarItem } from '../lib/pillars';
+interface Props { items: PillarItem[] }
+---
+<div class="grid">
+  {Astro.props.items.map((i) => <a class="card" href={i.url}><h3>{i.label}</h3><p>{i.note}</p></a>)}
+</div>

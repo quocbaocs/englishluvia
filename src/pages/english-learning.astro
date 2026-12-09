@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PillarCards from '../components/PillarCards.astro';
+import { MORE, PILLARS } from '../lib/pillars';
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
+const pillar = PILLARS[0];
+---
+<Base title={pillar.title} description="English lessons: grammar, vocabulary, pronunciation, listening and speaking, from A1 to C2.">
+  <h1>{pillar.title}</h1>
+  <p>{pillar.intro}</p>
+  <PillarCards items={[...pillar.items, ...MORE[pillar.url]]} />
+</Base>

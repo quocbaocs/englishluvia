@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import LevelTabs from '../../components/LevelTabs.astro';
+import { asLevel, randomSentences } from '../../lib/data';
+import type { Env } from '../../lib/env';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+const level = asLevel(Astro.url.searchParams.get('level')) ?? 'A1';
+const sentences = await randomSentences(Astro.locals.runtime.env as Env, level, 10);
+---
+<Base title="Dictation" description="Listen to an English sentence and type what you hear.">
+  <h1>Dictation</h1>
+  <p>Press Listen, then type the sentence you hear.</p>
+  <LevelTabs base="/tools/dictation" current={level} />
+  {sentences.length === 0 && <p>No sentences at this level yet.</p>}
+  {sentences.length > 0 && (
+    <div class="panel" id="dictation">
+      <ul hidden>{sentences.map((s) => <li data-text={s.text}></li>)}</ul>
+      <p><button type="button" data-speak="" data-listen>🔊 Listen</button> <button type="button" class="ghost" data-slow>🐢 Slowly</button></p>
+      <input type="text" data-typed autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type what you hear" />
+      <p data-feedback aria-live="polite"></p>
+      <button type="button" data-check>Check</button>
+      <button type="button" class="ghost" data-next>Next sentence</button>
+    </div>
+  )}
+  <noscript><p class="panel">Dictation needs JavaScript.</p></noscript>
+  <script is:inline src="/js/speak.js" defer></script>
+  <script is:inline src="/js/dictation.js" defer></script>
+</Base>

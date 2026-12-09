@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { LEVELS } from '../lib/data';
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600');
+const about: Record<string, string> = {
+  A1: 'Beginner. Simple everyday words and phrases.', A2: 'Elementary. Familiar topics and short exchanges.',
+  B1: 'Intermediate. Main points on work, school and travel.', B2: 'Upper intermediate. Clear, detailed text and fluent talk.',
+  C1: 'Advanced. Flexible, precise use of language.', C2: 'Proficient. Near-native understanding and expression.',
+};
+---
+<Base title="CEFR Levels A1 to C2" description="Study English level by level, from A1 to C2, with grammar, vocabulary, listening and quizzes for each level.">
+  <h1>Study by CEFR level</h1>
+  <p>A1–A2: basic. B1–B2: intermediate. C1–C2: advanced. <a href="/practice/level-test">Not sure of your level? Take the level test.</a></p>
+  <div class="grid">
+    {LEVELS.map((l) => (
+      <div class="card">
+        <h2>{l}</h2>
+        <p>{about[l]}</p>
+        <p><a href={`/learn/grammar?level=${l}`}>Grammar</a></p>
+        <p><a href={`/vocabulary?level=${l}`}>Vocabulary</a></p>
+        <p><a href={`/tools/dictation?level=${l}`}>Listening (dictation)</a></p>
+        <p><a href={`/quiz?level=${l}`}>Quiz</a></p>
+      </div>
+    ))}
+  </div>
+</Base>
